@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Duyuru ve Kampanyalar | FitLab Yönetim Paneli</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light">
+    <header class="bg-white border-bottom">
+        <div class="container py-3 d-flex align-items-center justify-content-between">
+            <a href="admin.html" class="fs-2 fw-bold text-primary">
+                FitLab
+            </a>
+            <a href="index.html" class="btn btn-outline-dark rounded-pill px-3">
+                Siteyi Görüntüle
+            </a>
+        </div>
+    </header>
+    <main class="container py-5">
+        <a href="admin.html" class="d-inline-block mb-3">← Yönetim Paneline Dön</a>
+        <h1 class="mb-4">Duyuru ve Kampanyalar</h1>
+
+        <div class="row g-4">
+            <section class="col-lg-6">
+                <div class="bg-white border rounded p-4">
+                    <h2 class="h4 mb-3">Mevcut Kampanyalar</h2>
+
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item">Protein Tozlarında %15 İndirim</li>
+                        <li class="list-group-item">Kreatin Haftası</li>
+                        <li class="list-group-item">Vitamin Paketi</li>
+                        <li class="list-group-item">1.000 TL ve Üzerine Ücretsiz Kargo</li>
+                        <li class="list-group-item">Yeni Üyelere Özel</li>
+                    </ul>
+
+                    <a href="kampanyalar.html">Sitedeki kampanyaları görüntüle →</a>
+                </div>
+            </section>
+
+            <section class="col-lg-6">
+                <div class="bg-white border rounded p-4">
+                    <h2 class="h4 mb-3">Yeni Duyuru</h2>
+
+                    <form id="duyuruFormu">
+                        <div class="mb-3">
+                            <label for="duyuruBaslik" class="form-label">Başlık</label>
+                            <input id="duyuruBaslik" type="text" class="form-control"
+                                   placeholder="Örn. Hafta Sonu Kampanyası" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="duyuruAciklama" class="form-label">Açıklama</label>
+                            <textarea id="duyuruAciklama" class="form-control" rows="4"
+                                      placeholder="Kampanya detaylarını yazın." required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="duyuruDosyalari" class="form-label">Ek dosyalar</label>
+                            <input id="duyuruDosyalari" type="file" class="form-control"
+                                   accept=".pdf,.doc,.docx,image/*" multiple aria-describedby="dosyaBilgisi">
+                            <p id="dosyaBilgisi" class="form-text">PDF, Word belgesi veya resim seçebilirsiniz. Seçilen dosyalar yalnızca önizlenir; sunucuya yüklenmez.</p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary px-4">
+                            Duyuruyu Önizle
+                        </button>
+                    </form>
+
+                    <div id="duyuruOnizleme" class="border rounded p-3 mt-4 bg-light" hidden>
+                        <p class="small text-secondary mb-2">Duyuru önizlemesi</p>
+                        <h3 id="onizlemeBaslik" class="h5"></h3>
+                        <p id="onizlemeAciklama" class="mb-0"></p>
+                        <p id="onizlemeDosyalari" class="small mt-2 mb-0"></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script>
+        const duyuruFormu = document.getElementById("duyuruFormu");
+        const onizleme = document.getElementById("duyuruOnizleme");
+
+        duyuruFormu.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const baslik = document.getElementById("duyuruBaslik").value.trim();
+            const aciklama = document.getElementById("duyuruAciklama").value.trim();
+
+            document.getElementById("onizlemeBaslik").textContent = baslik;
+            document.getElementById("onizlemeAciklama").textContent = aciklama;
+            const dosyalar = Array.from(document.getElementById("duyuruDosyalari").files);
+            document.getElementById("onizlemeDosyalari").textContent = dosyalar.length
+                ? "Ekler: " + dosyalar.map(dosya => dosya.name).join(", ")
+                : "Ek dosya seçilmedi.";
+            onizleme.hidden = false;
+        });
+
+        duyuruFormu.addEventListener("input", function () {
+            onizleme.hidden = true;
+        });
+    </script>
+</body>
+</html>
